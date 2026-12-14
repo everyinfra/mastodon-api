@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Mastodon data with Python or curl. You can read an account's profile and posts, the posts under a hashtag, and an instance's trending posts. You need one EveryInfra API key. You do not need a Mastodon account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Mastodon API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+This repo reads public Mastodon data with Python or curl. You can read an account's profile and posts, the posts under a hashtag, and an instance's trending posts. You need one EveryInfra API key. You do not need a Mastodon account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Mastodon API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -22,7 +22,7 @@ python main.py trending --out trending.csv
 - For `profile` and `posts`, pass a username or a full user@instance handle; a bare username is looked up on mastodon.social.
 - `hashtag` and `trending` read one instance, mastodon.social by default; use `--instance` for another.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -60,7 +60,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_mcp>
 
 ### Price
 
@@ -75,8 +75,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 - `user_posts` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
 - `hashtag` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
 - `trending` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
-- Prices for the 1 other Mastodon capability are on the platform page: <https://everyinfra.com/en/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_pricing>
+- Prices for the 1 other Mastodon capability are on the platform page: <https://everyinfra.com/en/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -93,7 +93,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `url` | Link to the record on the platform. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/mastodon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+All parameters and fields: <https://everyinfra.com/en/mastodon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -112,7 +112,7 @@ All parameters and fields: <https://everyinfra.com/en/mastodon-api/profile?utm_s
 | `text` | Body text with HTML removed, returned in full and never cut short (on a few platforms the list results themselves carry only an excerpt; the platform's field notes say so). |
 | `language` | Content language code (for example zh, en) as judged by the platform; it can be wrong. |
 
-All parameters and fields: <https://everyinfra.com/en/mastodon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+All parameters and fields: <https://everyinfra.com/en/mastodon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_fields_user_posts>
 
 #### `hashtag` (topic content)
 
@@ -135,7 +135,7 @@ All parameters and fields: <https://everyinfra.com/en/mastodon-api/user_posts?ut
 | `media_urls` | Array of links to the media files (images, videos) attached to the post; absent when it has none. |
 | `hashtags` | Hashtags in the text, in order of appearance; absent when there are none. |
 
-All parameters and fields: <https://everyinfra.com/en/mastodon-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+All parameters and fields: <https://everyinfra.com/en/mastodon-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_fields_hashtag>
 
 #### `trending` (trending list)
 
@@ -156,7 +156,7 @@ All parameters and fields: <https://everyinfra.com/en/mastodon-api/hashtag?utm_s
 | `media_urls` | Array of links to the media files (images, videos) attached to the post; absent when it has none. |
 | `hashtags` | Hashtags in the text, in order of appearance; absent when there are none. |
 
-All parameters and fields: <https://everyinfra.com/en/mastodon-api/trending?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+All parameters and fields: <https://everyinfra.com/en/mastodon-api/trending?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_fields_trending>
 
 ### FAQ
 
@@ -166,11 +166,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_faq>
 
 **Can I connect the Mastodon API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_faq>.
 
 **What legal points apply when I use Mastodon data?**
 
@@ -186,7 +186,7 @@ The EveryInfra Mastodon API has 5 capabilities:
 - trending list
 - timeline
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=en_faq>
 
 ### Tested
 
@@ -201,7 +201,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Mastodon 公开数据：读账号资料、账号的嘟文、话题标签下的嘟文和实例热门。只需一把 EveryInfra API Key，不用 Mastodon 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Mastodon 共 5 个能力：<https://everyinfra.com/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+本仓库用 Python 或 curl 读 Mastodon 公开数据：读账号资料、账号的嘟文、话题标签下的嘟文和实例热门。只需一把 EveryInfra API Key，不用 Mastodon 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Mastodon 共 5 个能力：<https://everyinfra.com/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -219,7 +219,7 @@ python main.py trending --out trending.csv
 - `profile` 和 `posts` 传账号名或 user@instance 形式的完整账号；只写短名时默认在 mastodon.social 上找。
 - `hashtag` 和 `trending` 读的是一个实例上的内容，默认 mastodon.social，换实例用 `--instance`。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -257,7 +257,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -272,8 +272,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 - `user_posts` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
 - `hashtag` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
 - `trending` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
-- Mastodon 其他 1 个能力的单价见平台页 <https://everyinfra.com/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_pricing>
+- Mastodon 其他 1 个能力的单价见平台页 <https://everyinfra.com/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -290,7 +290,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `url` | 该记录在原平台上的可访问链接。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/mastodon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+完整参数和字段：<https://everyinfra.com/mastodon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -309,7 +309,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `text` | 正文内容，已去除 HTML 标签，全文返回、不截断（个别平台的列表结果本身只有摘要，以该平台的字段说明为准）。 |
 | `language` | 内容语言代码（如 zh、en），由平台判定，可能不准。 |
 
-完整参数和字段：<https://everyinfra.com/mastodon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+完整参数和字段：<https://everyinfra.com/mastodon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_fields_user_posts>
 
 #### `hashtag`（话题内容）
 
@@ -332,7 +332,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `media_urls` | 嘟文附带的图片、视频等媒体文件链接数组；没有媒体时不出现这个字段。 |
 | `hashtags` | 正文里的话题标签数组，按出现顺序；没有时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/mastodon-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+完整参数和字段：<https://everyinfra.com/mastodon-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_fields_hashtag>
 
 #### `trending`（热榜）
 
@@ -353,7 +353,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `media_urls` | 嘟文附带的图片、视频等媒体文件链接数组；没有媒体时不出现这个字段。 |
 | `hashtags` | 正文里的话题标签数组，按出现顺序；没有时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/mastodon-api/trending?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+完整参数和字段：<https://everyinfra.com/mastodon-api/trending?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_fields_trending>
 
 ### 常见问题
 
@@ -363,11 +363,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_faq>
 
 **能把 Mastodon 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_faq>。
 
 **用 Mastodon 数据要注意哪些合规问题？**
 
@@ -375,7 +375,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Mastodon 的哪些数据？**
 
-Mastodon 有 5 个能力：用户内容、主页或对象详情、话题内容、热榜、时间线。每个能力的参数和返回字段见平台页 <https://everyinfra.com/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api>
+Mastodon 有 5 个能力：用户内容、主页或对象详情、话题内容、热榜、时间线。每个能力的参数和返回字段见平台页 <https://everyinfra.com/mastodon-api?utm_source=github&utm_medium=example_repo&utm_campaign=mastodon-api&utm_content=zh_faq>
 
 ### 实测记录
 
